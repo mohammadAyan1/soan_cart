@@ -234,65 +234,7 @@ export const toggleCouponDeleteAdmin = async (req, res) => {
 // 7) USER: sirf active + non-expired coupons (GET /api/coupons)
 //    Har coupon ke saath user ka usage bhi aata hai (usedByYou, remainingUses, canUse)
 // ==================================================================
-// export const getActiveCouponsForUser = async (req, res) => {
-//     try {
 
-
-//         // const userId = req.user.id;
-
-
-//         const coupons = await prisma.coupon.findMany({
-//             where: {
-//                 isActive: true,
-//                 isDelete: false,
-//                 expiryDate: { gt: new Date() },
-//             },
-//             select: {
-//                 id: true,
-//                 code: true,
-//                 description: true,
-//                 type: true,
-//                 value: true,
-//                 maxDiscountAmount: true,
-//                 perUserLimit: true,
-//                 expiryDate: true,
-//                 scope: true,
-//                 productId: true,
-//                 variantId: true,
-//                 categoryId: true,
-//                 subCategoryId: true,
-//             },
-//             orderBy: { createdAt: "desc" },
-//         });
-
-//         const usedMap = new Map();
-//         if (coupons.length > 0) {
-//             const usedRows = await prisma.couponUsage.groupBy({
-//                 by: ["couponId"],
-//                 // where: { userId, isActive: true, couponId: { in: coupons.map((c) => c.id) } },
-//                 _count: { id: true },
-//             });
-//             for (const row of usedRows) usedMap.set(row.couponId, row._count.id);
-//         }
-
-//         const data = coupons.map((c) => {
-//             const used = usedMap.get(c.id) || 0;
-//             const remainingUses = c.perUserLimit === null ? null : Math.max(c.perUserLimit - used, 0);
-//             return {
-//                 ...c,
-//                 usedByYou: used,
-//                 remainingUses, // null = unlimited
-//                 canUse: remainingUses === null || remainingUses > 0,
-//             };
-//         });
-
-//         return res.status(200).json({ success: true, data });
-//     } catch (error) {
-
-
-//         return res.status(500).json({ success: false, message: "Coupons fetch karne me error aaya" });
-//     }
-// };
 
 
 

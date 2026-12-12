@@ -18,7 +18,7 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 import * as FileSystem from 'expo-file-system/legacy';
-import * as MediaLibrary from 'expo-media-library';
+// import * as MediaLibrary from 'expo-media-library';
 import Constants from 'expo-constants';
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useSelector, useDispatch } from "react-redux";
@@ -268,31 +268,47 @@ const OrderDetailScreen = () => {
             const newUri = `${FileSystem.documentDirectory}${fileName}`;
             await FileSystem.copyAsync({ from: uri, to: newUri });
 
-            if (Platform.OS === 'android' && !isExpoGo) {
-                const { status } = await MediaLibrary.requestPermissionsAsync(false, ['photo']);
-                if (status === 'granted') {
-                    const asset = await MediaLibrary.createAssetAsync(newUri);
-                    await MediaLibrary.createAlbumAsync('Download', asset, false);
-                    Alert.alert('Success', `Invoice download ho gaya: ${fileName}`);
-                } else {
-                    Alert.alert('Permission Required', 'Storage permission nahi mili. Share screen se PDF save/share kar sakte hain.');
-                    if (await Sharing.isAvailableAsync()) {
-                        await Sharing.shareAsync(newUri, { mimeType: 'application/pdf', dialogTitle: `Invoice #${order.orderNumber}` });
-                    }
-                }
-            } else if (Platform.OS === 'android' && isExpoGo) {
-                if (await Sharing.isAvailableAsync()) {
-                    await Sharing.shareAsync(newUri, { mimeType: 'application/pdf', dialogTitle: `Invoice #${order.orderNumber}` });
-                } else {
-                    Alert.alert('PDF generated', `File saved at: ${newUri}`);
-                }
+            // if (Platform.OS === 'android' && !isExpoGo) {
+            //     const { status } = await MediaLibrary.requestPermissionsAsync(false, ['photo']);
+            //     if (status === 'granted') {
+            //         const asset = await MediaLibrary.createAssetAsync(newUri);
+            //         await MediaLibrary.createAlbumAsync('Download', asset, false);
+            //         Alert.alert('Success', `Invoice download ho gaya: ${fileName}`);
+            //     } else {
+            //         Alert.alert('Permission Required', 'Storage permission nahi mili. Share screen se PDF save/share kar sakte hain.');
+            //         if (await Sharing.isAvailableAsync()) {
+            //             await Sharing.shareAsync(newUri, { mimeType: 'application/pdf', dialogTitle: `Invoice #${order.orderNumber}` });
+            //         }
+            //     }
+            // } else if (Platform.OS === 'android' && isExpoGo) {
+            //     if (await Sharing.isAvailableAsync()) {
+            //         await Sharing.shareAsync(newUri, { mimeType: 'application/pdf', dialogTitle: `Invoice #${order.orderNumber}` });
+            //     } else {
+            //         Alert.alert('PDF generated', `File saved at: ${newUri}`);
+            //     }
+            // } else {
+            //     if (await Sharing.isAvailableAsync()) {
+            //         await Sharing.shareAsync(newUri, { mimeType: 'application/pdf', UTI: 'com.adobe.pdf', dialogTitle: `Invoice #${order.orderNumber}` });
+            //     } else {
+            //         Alert.alert('PDF generated', `File saved at: ${newUri}`);
+            //     }
+            // }
+
+
+            if (await Sharing.isAvailableAsync()) {
+                await Sharing.shareAsync(newUri, {
+                    mimeType: "application/pdf",
+                    dialogTitle: `Invoice #${order.orderNumber}`
+                });
             } else {
-                if (await Sharing.isAvailableAsync()) {
-                    await Sharing.shareAsync(newUri, { mimeType: 'application/pdf', UTI: 'com.adobe.pdf', dialogTitle: `Invoice #${order.orderNumber}` });
-                } else {
-                    Alert.alert('PDF generated', `File saved at: ${newUri}`);
-                }
+                Alert.alert(
+                    "PDF Generated",
+                    `Invoice generate ho gaya: ${fileName}`
+                );
             }
+
+
+
         } catch (error) {
 
             Alert.alert('Error', 'Failed to generate invoice.');

@@ -85,21 +85,6 @@ export default function Banners() {
     const fetchDropdownData = async () => {
         try {
             // ================= OLD CODE (COMMENTED) =================
-            // const [catRes, subRes, prodRes] = await Promise.allSettled([
-            //     api.get("/api/product-category/get-all?limit=200"),
-            //     api.get("/api/product-sub-category/get-all?limit=200"),
-            //     api.get("/api/product/getall/admin?limit=200")
-            // ]);
-            // if (catRes.status === "fulfilled" && catRes.value.data?.data) {
-            //     setCategories(catRes.value.data.data || []);
-            // }
-            // if (subRes.status === "fulfilled" && subRes.value.data?.data) {
-            //     setSubCategories(subRes.value.data.data || []);
-            // }
-            // if (prodRes.status === "fulfilled" && prodRes.value.data?.data) {
-            //     setProducts(prodRes.value.data.data?.products || prodRes.value.data.data || []);
-            // }
-            // ========================================================
 
             const [catRes, subRes, prodRes] = await Promise.allSettled([
                 api.get("/api/product-category/get-all?limit=200"),
@@ -219,34 +204,6 @@ export default function Banners() {
     };
 
     // ================= OLD CODE (COMMENTED) =================
-    // const handleCreateBanner = async (e) => {
-    //     e.preventDefault();
-    //     setFormError("");
-    //     if (!imageFile) {
-    //         setFormError("Please select a banner image.");
-    //         return;
-    //     }
-    //     if (!targetId) {
-    //         setFormError(`Please select a ${targetType.toLowerCase().replace("_", " ")} to link this banner to.`);
-    //         return;
-    //     }
-    //     const formData = new FormData();
-    //     formData.append("image", imageFile);
-    //     formData.append("title", title || "");
-    //     formData.append("subtitle", subtitle || "");
-    //     formData.append("text", overlayText || "");
-    //     formData.append("textSize", String(textSize));
-    //     formData.append("isBold", String(isBold));
-    //     formData.append("textColor", textColor);
-    //     formData.append("textPosition", textPosition);
-    //     formData.append("targetType", targetType);
-    //     formData.append("targetId", String(targetId));
-    //     if (targetType === "VARIANT" && selectedProductId) {
-    //         formData.append("productId", String(selectedProductId));
-    //     }
-    //     formData.append("targetName", targetName || "");
-    //     ...
-    // ========================================================
 
     const handleCreateBanner = async (e) => {
         e.preventDefault();
@@ -447,9 +404,8 @@ export default function Banners() {
                     {banners.map((b) => (
                         <div
                             key={b.id}
-                            className={`bg-white rounded-2xl border shadow-sm overflow-hidden flex flex-col justify-between transition hover:shadow-md ${
-                                b.isActive ? "border-gray-200" : "border-red-200 opacity-70"
-                            }`}
+                            className={`bg-white rounded-2xl border shadow-sm overflow-hidden flex flex-col justify-between transition hover:shadow-md ${b.isActive ? "border-gray-200" : "border-red-200 opacity-70"
+                                }`}
                         >
                             {/* Banner Preview Card with Aspect Ratio 16:7 */}
                             <div className="relative w-full aspect-[16/7] bg-gray-900 overflow-hidden group">
@@ -489,11 +445,10 @@ export default function Banners() {
                                 {/* Status badge */}
                                 <div className="absolute top-3 right-3">
                                     <span
-                                        className={`px-3 py-1 rounded-full text-xs font-bold shadow-sm ${
-                                            b.isActive
+                                        className={`px-3 py-1 rounded-full text-xs font-bold shadow-sm ${b.isActive
                                                 ? "bg-emerald-500 text-white"
                                                 : "bg-red-500 text-white"
-                                        }`}
+                                            }`}
                                     >
                                         {b.isActive ? "Active" : "Inactive"}
                                     </span>
@@ -523,11 +478,10 @@ export default function Banners() {
                                 <div className="flex items-center justify-between pt-3 border-t border-gray-100">
                                     <button
                                         onClick={() => handleToggleStatus(b.id)}
-                                        className={`flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg border transition ${
-                                            b.isActive
+                                        className={`flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg border transition ${b.isActive
                                                 ? "border-amber-300 text-amber-700 hover:bg-amber-50"
                                                 : "border-emerald-300 text-emerald-700 hover:bg-emerald-50"
-                                        }`}
+                                            }`}
                                     >
                                         <Power size={13} />
                                         {b.isActive ? "Deactivate" : "Activate"}
@@ -758,11 +712,10 @@ export default function Banners() {
                                                                 row.fontStyle === "italic" ? "normal" : "italic"
                                                             )
                                                         }
-                                                        className={`w-full py-1.5 px-2 rounded-lg border text-xs font-semibold transition ${
-                                                            row.fontStyle === "italic"
+                                                        className={`w-full py-1.5 px-2 rounded-lg border text-xs font-semibold transition ${row.fontStyle === "italic"
                                                                 ? "bg-indigo-600 text-white border-indigo-600 italic"
                                                                 : "bg-white text-gray-700 border-gray-200"
-                                                        }`}
+                                                            }`}
                                                     >
                                                         {row.fontStyle === "italic" ? "Italic" : "Normal"}
                                                     </button>
@@ -892,11 +845,10 @@ export default function Banners() {
                                             key={key}
                                             type="button"
                                             onClick={() => setTextPosition(key)}
-                                            className={`py-2 px-3 rounded-xl text-xs font-medium border transition ${
-                                                textPosition === key
+                                            className={`py-2 px-3 rounded-xl text-xs font-medium border transition ${textPosition === key
                                                     ? "bg-gray-900 text-white border-gray-900 shadow-sm"
                                                     : "bg-white text-gray-700 border-gray-200 hover:bg-gray-50"
-                                            }`}
+                                                }`}
                                         >
                                             {label}
                                         </button>
@@ -925,11 +877,10 @@ export default function Banners() {
                                             key={key}
                                             type="button"
                                             onClick={() => handleTargetTypeChange(key)}
-                                            className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-semibold border transition ${
-                                                targetType === key
+                                            className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-semibold border transition ${targetType === key
                                                     ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
                                                     : "bg-white text-gray-700 border-gray-200 hover:bg-gray-50"
-                                            }`}
+                                                }`}
                                         >
                                             <Icon size={14} />
                                             {label}

@@ -242,61 +242,7 @@ export const toggleRewardDeleteAdmin = async (req, res) => {
 // ==================================================================
 // 7) USER: sirf apne liye bane hue + active + non-expired rewards (GET /api/rewards/my-rewards)
 // ==================================================================
-// export const getMyRewards = async (req, res) => {
-//     try {
-//         const userId = req.user.id;
 
-//         const rewards = await prisma.reward.findMany({
-//             where: {
-//                 userId,
-//                 isActive: true,
-//                 isDelete: false,
-//                 expiryDate: { gt: new Date() },
-//             },
-//             select: {
-//                 id: true,
-//                 code: true,
-//                 description: true,
-//                 type: true,
-//                 value: true,
-//                 maxDiscountAmount: true,
-//                 perUserLimit: true,
-//                 expiryDate: true,
-//                 scope: true,
-//                 productId: true,
-//                 variantId: true,
-//                 categoryId: true,
-//                 subCategoryId: true,
-//             },
-//             orderBy: { createdAt: "desc" },
-//         });
-
-//         const usedMap = new Map();
-//         if (rewards.length > 0) {
-//             const usedRows = await prisma.rewardUsage.groupBy({
-//                 by: ["rewardId"],
-//                 where: { userId, isActive: true, rewardId: { in: rewards.map((r) => r.id) } },
-//                 _count: { id: true },
-//             });
-//             for (const row of usedRows) usedMap.set(row.rewardId, row._count.id);
-//         }
-
-//         const data = rewards.map((r) => {
-//             const used = usedMap.get(r.id) || 0;
-//             const remainingUses = r.perUserLimit === null ? null : Math.max(r.perUserLimit - used, 0);
-//             return {
-//                 ...r,
-//                 usedByYou: used,
-//                 remainingUses, // null = unlimited
-//                 canUse: remainingUses === null || remainingUses > 0,
-//             };
-//         });
-
-//         return res.status(200).json({ success: true, data });
-//     } catch (error) {
-//         return res.status(500).json({ success: false, message: "Rewards fetch karne me error aaya" });
-//     }
-// };
 
 
 

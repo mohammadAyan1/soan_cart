@@ -98,7 +98,22 @@ function AppContent() {
 
       const sessionId = response.data?.data?.sessionId;
 
-      await AsyncStorage.setItem("guestId", response.data?.data?.guestId);
+      // const guestId = await AsyncStorage.getItem("guestId");
+
+      // if (!guestId) {
+      //   await AsyncStorage.setItem("guestId", response.data?.data?.guestId);
+      // }
+
+
+      const guestId = await AsyncStorage.getItem("guestId");
+
+      if (!guestId) {
+        const newGuestId = response.data?.data?.guestId;
+
+        if (newGuestId) {
+          await AsyncStorage.setItem("guestId", String(newGuestId));
+        }
+      }
 
 
       if (sessionId) {

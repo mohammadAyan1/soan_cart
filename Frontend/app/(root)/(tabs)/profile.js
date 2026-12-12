@@ -417,25 +417,44 @@ function EditProfileModal({ visible, onClose, user }) {
         }
     }, [visible]);
 
+    // const pickImage = async () => {
+    //     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    //     if (!permission.granted) {
+    //         Alert.alert("Permission Required", "Photo access allow karo image change karne ke liye");
+    //         return;
+    //     }
+
+    //     const result = await ImagePicker.launchImageLibraryAsync({
+    //         mediaTypes: ImagePicker.MediaTypeOptions.Images,
+    //         allowsEditing: true,
+    //         aspect: [1, 1],
+    //         quality: 0.7,
+    //     });
+
+    //     if (!result.canceled) {
+
+    //         setImage(result.assets[0]);
+    //     }
+    // };
+
+
     const pickImage = async () => {
-        const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
-        if (!permission.granted) {
-            Alert.alert("Permission Required", "Photo access allow karo image change karne ke liye");
-            return;
-        }
+        try {
+            const result = await ImagePicker.launchImageLibraryAsync({
+                mediaTypes: ["images"],
+                allowsEditing: true,
+                aspect: [1, 1],
+                quality: 0.7,
+            });
 
-        const result = await ImagePicker.launchImageLibraryAsync({
-            mediaTypes: ImagePicker.MediaTypeOptions.Images,
-            allowsEditing: true,
-            aspect: [1, 1],
-            quality: 0.7,
-        });
-
-        if (!result.canceled) {
-
-            setImage(result.assets[0]);
+            if (!result.canceled) {
+                setImage(result.assets[0]);
+            }
+        } catch (error) {
+            Alert.alert("Error", "Image select nahi ho payi.");
         }
     };
+
 
     const handleSubmit = async () => {
         if (!fullName || !phone || !email) {

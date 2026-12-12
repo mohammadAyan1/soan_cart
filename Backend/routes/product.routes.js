@@ -22,11 +22,6 @@ import {
 
 const productRouter = express.Router();
 
-/* ============================
-   Product
-============================ */
-
-productRouter.post("/create", requiredAuth, upload.any(), createProduct);
 
 productRouter.get("/getall", getAllProduct);
 
@@ -44,6 +39,13 @@ productRouter.get("/vendor/products/:id", requiredAuth, getProductByIdForVendor)
 
 // Get Product By Id (public)
 productRouter.get("/:id", getProductById);
+
+
+/* ============================
+   Product
+============================ */
+productRouter.post("/create", requiredAuth, upload.any(), createProduct);
+
 
 // Update Product
 productRouter.put("/update/:id", requiredAuth, upload.any(), updateProduct);

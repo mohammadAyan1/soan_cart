@@ -15,7 +15,7 @@ export const getCurrentLocationDetails = async () => {
         const { status } = await Location.requestForegroundPermissionsAsync();
 
         if (status !== "granted") {
-            
+
             return {
                 latitude: null,
                 longitude: null,
@@ -107,7 +107,7 @@ export const getCurrentLocationDetails = async () => {
 
         return { latitude, longitude, city, state, country };
     } catch (error) {
-        
+
         return {
             latitude: null,
             longitude: null,

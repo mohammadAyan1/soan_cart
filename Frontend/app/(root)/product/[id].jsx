@@ -370,7 +370,6 @@ export default function ProductDetailsScreen() {
             });
 
         } catch (error) {
-
             Alert.alert("Error", "Unable to share this product.");
         }
     };

@@ -61,10 +61,17 @@ const autoSyncDatabaseOnRestart = () => {
 
 const app = express();
 
+// app.use(cors({
+//     origin: [process.env.FRONTEND_URL, process.env.FRONTEND_URL_VENDOR, process.env.FRONTEND_URL_ADMIN],
+//     credentials: true
+// }));
+
+
 app.use(cors({
-    origin: [process.env.FRONTEND_URL, process.env.FRONTEND_URL_VENDOR, process.env.FRONTEND_URL_ADMIN],
+    origin: "*",
     credentials: true
 }));
+
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -136,11 +143,7 @@ app.use("/api/banners", bannerRoutes);
 
 const port = process.env.PORT || 5000;
 
-// ================= OLD CODE (COMMENTED) =================
-// app.listen(port, "0.0.0.0", () => {
-//     console.log(`Server Running On ${port}`);
-// });
-// ========================================================
+
 app.listen(port, "0.0.0.0", () => {
     console.log(`Server Running On ${port}`);
     // 👇 Server start / restart hote hi safe database sync execute hoga

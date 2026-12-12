@@ -156,29 +156,59 @@ export default function ReviewModal({ visible, onClose, orderItemId, productName
         onClose?.();
     };
 
+    // const pickImages = async () => {
+    //     if (images.length >= MAX_IMAGES) {
+    //         Alert.alert("Limit", `Aap sirf ${MAX_IMAGES} photos tak add kar sakte hain`);
+    //         return;
+    //     }
+
+    //     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    //     if (!permission.granted) {
+    //         Alert.alert("Permission Required", "Photo access allow karo image lagane ke liye");
+    //         return;
+    //     }
+
+    //     const result = await ImagePicker.launchImageLibraryAsync({
+    //         mediaTypes: ImagePicker.MediaTypeOptions.Images,
+    //         allowsMultipleSelection: true,
+    //         selectionLimit: MAX_IMAGES - images.length,
+    //         quality: 0.7,
+    //     });
+
+    //     if (!result.canceled) {
+    //         setImages((prev) => [...prev, ...result.assets].slice(0, MAX_IMAGES));
+    //     }
+    // };
+
+
+
     const pickImages = async () => {
         if (images.length >= MAX_IMAGES) {
-            Alert.alert("Limit", `Aap sirf ${MAX_IMAGES} photos tak add kar sakte hain`);
+            Alert.alert(
+                "Limit",
+                `Aap sirf ${MAX_IMAGES} photos tak add kar sakte hain`
+            );
             return;
         }
 
-        const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
-        if (!permission.granted) {
-            Alert.alert("Permission Required", "Photo access allow karo image lagane ke liye");
-            return;
-        }
+        try {
+            const result = await ImagePicker.launchImageLibraryAsync({
+                mediaTypes: ["images"],
+                allowsMultipleSelection: true,
+                selectionLimit: MAX_IMAGES - images.length,
+                quality: 0.7,
+            });
 
-        const result = await ImagePicker.launchImageLibraryAsync({
-            mediaTypes: ImagePicker.MediaTypeOptions.Images,
-            allowsMultipleSelection: true,
-            selectionLimit: MAX_IMAGES - images.length,
-            quality: 0.7,
-        });
-
-        if (!result.canceled) {
-            setImages((prev) => [...prev, ...result.assets].slice(0, MAX_IMAGES));
+            if (!result.canceled) {
+                setImages((prev) =>
+                    [...prev, ...result.assets].slice(0, MAX_IMAGES)
+                );
+            }
+        } catch (error) {
+            Alert.alert("Error", "Images select nahi ho payi.");
         }
     };
+
 
     const removeImage = (uri) => {
         setImages((prev) => prev.filter((img) => img.uri !== uri));
