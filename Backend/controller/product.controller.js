@@ -764,8 +764,14 @@ export const getProductById = async (req, res) => {
         if (!product) {
             return res.status(404).json({
                 success: false,
-                message: "Product not found",
-                data: product
+                message: "This product was not found"
+            });
+        }
+
+        if (product.isDelete) {
+            return res.status(410).json({
+                success: false,
+                message: "This product is no longer available"
             });
         }
 

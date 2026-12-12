@@ -64,16 +64,16 @@ shareRoutes.get("/product/:id", async (req, res) => {
         });
 
         if (!product) {
-            return res.status(404).send(`
+            return res.status(410).send(`
                 <!DOCTYPE html>
                 <html lang="en">
                 <head>
                     <meta charset="UTF-8">
                     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                    <title>Product Not Found - Sounkart</title>
+                    <title>Product Unavailable - Sounkart</title>
                     <style>
-                        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; text-align: center; color: #1e293b; }
-                        .card { background: white; padding: 40px 24px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); max-width: 380px; width: 90%; }
+                        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; text-align: center; color: #1e293b; }
+                        .card { background: white; padding: 40px 24px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); max-width: 380px; width: calc(100% - 32px); }
                         h2 { margin: 0 0 10px; font-size: 22px; color: #0f172a; }
                         p { color: #64748b; font-size: 14px; margin-bottom: 24px; }
                         a { display: inline-block; background: #16a34a; color: white; padding: 12px 24px; border-radius: 10px; text-decoration: none; font-weight: 600; }
@@ -81,9 +81,9 @@ shareRoutes.get("/product/:id", async (req, res) => {
                 </head>
                 <body>
                     <div class="card">
-                        <h2>Product Not Found</h2>
-                        <p>This product may have been removed or is no longer available.</p>
-                        <a href="https://play.google.com/store/apps/details?id=com.mohammadayan.Sounkart">Open Sounkart App</a>
+                        <h2>Product unavailable</h2>
+                        <p>This product has been removed or is no longer available.</p>
+                        <a href="https://play.google.com/store/apps/details?id=com.mohammadayan.Sounkart">Browse Sounkart</a>
                     </div>
                 </body>
                 </html>
@@ -212,7 +212,7 @@ shareRoutes.get("/product/:id", async (req, res) => {
             </div>
 
             <div class="details">
-                <div class="category-name">${escapeHtml(product.category?.name || "Product")}</div>
+                <div class="category-name">${escapeHtml(product.category?.productCategoryName || "Product")}</div>
                 <h1 class="product-title">${escapeHtml(title)}</h1>
 
                 <div class="pricing">

@@ -164,8 +164,9 @@ export default function ProductDetailsScreen() {
                 setError(result.error || "Product not mila");
             }
         } catch (err) {
-
-            if (err.code === "ECONNABORTED") {
+            if (typeof err === "string") {
+                setError(err);
+            } else if (err.code === "ECONNABORTED") {
                 setError("Request timeout ho gaya - server check karo");
             } else if (!err.response) {
                 setError("Network error - API URL ya internet check karo");
@@ -203,10 +204,12 @@ export default function ProductDetailsScreen() {
 
     // ---------- ERROR STATE ----------
     if (error || !product || !selectedVariant) {
+        const unavailableMessage = error ||
+            (!product ? "Product unavailable" : "Is product ke liye koi active variant available nahi hai");
         return (
             <View className="flex-1 items-center justify-center bg-white px-6">
                 <Ionicons name="alert-circle-outline" size={48} color="#EF4444" />
-                <Text className="text-gray-700 mt-3 text-center">{error}</Text>
+                <Text className="text-gray-700 mt-3 text-center">{unavailableMessage}</Text>
                 <Pressable
                     onPress={fetchProductDetails}
                     className="mt-4 bg-black px-5 py-2.5 rounded-full"

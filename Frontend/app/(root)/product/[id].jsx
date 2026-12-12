@@ -124,8 +124,9 @@ export default function ProductDetailsScreen() {
                 setError(result.error || "Product not mila");
             }
         } catch (err) {
-
-            if (err.code === "ECONNABORTED") {
+            if (typeof err === "string") {
+                setError(err);
+            } else if (err.code === "ECONNABORTED") {
                 setError("Request timeout ho gaya - server check karo");
             } else if (!err.response) {
                 setError("Network error - API URL ya internet check karo");
@@ -218,6 +219,46 @@ export default function ProductDetailsScreen() {
             <View className="flex-1 bg-white">
                 <Header />
                 <ProductDetailsSkeleton />
+            </View>
+        );
+    }
+
+    if (error || !product) {
+        return (
+            <View className="flex-1 bg-white">
+                <Header />
+                <View className="flex-1 items-center justify-center px-6">
+                    <Ionicons name="alert-circle-outline" size={48} color="#EF4444" />
+                    <Text className="mt-3 text-center text-base font-semibold text-gray-800">
+                        {error || "Product unavailable"}
+                    </Text>
+                    <Pressable
+                        onPress={fetchProductDetails}
+                        className="mt-5 rounded-full bg-green-600 px-6 py-3"
+                    >
+                        <Text className="font-semibold text-white">Retry</Text>
+                    </Pressable>
+                </View>
+            </View>
+        );
+    }
+
+    if (!selectedVariant) {
+        return (
+            <View className="flex-1 bg-white">
+                <Header />
+                <View className="flex-1 items-center justify-center px-6">
+                    <Ionicons name="cube-outline" size={48} color="#64748B" />
+                    <Text className="mt-3 text-center text-base font-semibold text-gray-800">
+                        Is product ke liye koi active variant available nahi hai
+                    </Text>
+                    <Pressable
+                        onPress={fetchProductDetails}
+                        className="mt-5 rounded-full bg-green-600 px-6 py-3"
+                    >
+                        <Text className="font-semibold text-white">Retry</Text>
+                    </Pressable>
+                </View>
             </View>
         );
     }
