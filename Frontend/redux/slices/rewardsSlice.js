@@ -10,21 +10,14 @@ export const fetchRewards = createAsyncThunk(
     async (_, { rejectWithValue }) => {
         try {
 
-            console.log('====================================');
-            console.log("QWERYUIOP");
-            console.log('====================================');
 
             const res = await api.get("/api/rewards/my-rewards");
 
-            console.log('====================================');
-            console.log(res);
-            console.log('====================================');
+
             return res.data;
 
         } catch (error) {
-            console.log('====================================');
-            console.log(error);
-            console.log('====================================');
+
             return rejectWithValue(
                 error.response?.data?.message ||
                 "Failed to fetch rewards"

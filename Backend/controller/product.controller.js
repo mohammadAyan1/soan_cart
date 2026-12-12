@@ -737,9 +737,6 @@ export const getProductById = async (req, res) => {
     try {
         const productId = Number(req.params.id);
 
-        console.log('====================================');
-        console.log(productId);
-        console.log('====================================');
 
         if (!productId) {
             return res.status(400).json({
@@ -762,15 +759,13 @@ export const getProductById = async (req, res) => {
         });
 
 
-        console.log('====================================');
-        console.log(product);
-        console.log('====================================');
 
 
         if (!product) {
             return res.status(404).json({
                 success: false,
-                message: "Product not found"
+                message: "Product not found",
+                data: product
             });
         }
 
